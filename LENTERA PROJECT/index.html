@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lentera Project — Event Organizer &amp; Creative Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+--navy: #0F1E36;
+--slate: #253742;
+--ivory: #F5F3EE;
+--steel: #3B6998;
+--ink: #1F242B;
+--muted: #5A626A;
+--line: rgba(31, 36, 43, 0.16);
+}
+
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(--ivory);
+color: var(--ink);
+font-family: 'Plus Jakarta Sans', sans-serif;
+font-size: 16px;
+line-height: 1.75;
+overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* 1. HERO */
+.hero {
+position: relative;
+min-height: 640px;
+background: linear-gradient(135deg, #162028 0%, var(--slate) 55%, var(--navy) 100%);
+color: var(--ivory);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 24px 48px 28px;
+overflow: hidden;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+filter: grayscale(100%) contrast(1.06);
+z-index: 0;
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to bottom, rgba(16, 23, 29, 0.62), rgba(16, 23, 29, 0.72));
+z-index: 1;
+}
+
+.nav-links, .hero-center, .hero-bottom {
+position: relative;
+z-index: 2;
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+.nav-item {
+font-size: 12px;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: rgba(245, 243, 238, 0.92);
+padding: 6px 2px;
+border-bottom: 1px solid transparent;
+}
+
+.nav-item:hover {
+color: #FFFFFF;
+border-bottom-color: var(--ivory);
+}
+
+.nav-item-box {
+border: 1px solid rgba(245, 243, 238, 0.65);
+padding: 8px 14px;
+}
+
+.nav-item-box:hover {
+background: var(--ivory);
+color: var(--navy);
+}
+
+.hero-center {
+text-align: center;
+margin: auto 0;
+padding: 64px 16px;
+}
+
+.hero-title {
+font-family: 'Cormorant Garamond', serif;
+font-weight: 400;
+font-size: clamp(46px, 7vw, 88px);
+letter-spacing: 0.12em;
+line-height: 1.05;
+text-transform: uppercase;
+}
+
+.hero-subtitle {
+margin-top: 12px;
+font-size: 12px;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: rgba(245, 243, 238, 0.9);
+}
+
+.hero-bottom {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 13px;
+color: rgba(245, 243, 238, 0.9);
+}
+
+/* 2. TENTANG LENTERA */
+.about-section {
+background: var(--ivory);
+padding: 88px 24px;
+text-align: center;
+}
+
+.about-top {
+max-width: 820px;
+margin: 0 auto 36px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 36px;
+flex-wrap: wrap;
+}
+
+.about-heading {
+font-family: 'Cormorant Garamond', serif;
+font-weight: 400;
+font-size: 32px;
+line-height: 1.2;
+letter-spacing: 0.08em;
+text-align: left;
+text-transform: uppercase;
+}
+
+.about-photo {
+width: 340px;
+height: 220px;
+object-fit: cover;
+object-position: center top;
+filter: grayscale(100%);
+}
+
+.about-copy {
+max-width: 600px;
+margin: 0 auto;
+font-size: 15px;
+line-height: 1.85;
+color: var(--muted);
+}
+
+.about-copy p + p { margin-top: 14px; }
+
+/* 3. SPLIT QUOTE BAND */
+.quote-band {
+display: grid;
+grid-template-columns: 1fr 1fr;
+min-height: 440px;
+}
+
+.quote-left-panel {
+position: relative;
+background: var(--slate);
+color: var(--ivory);
+min-height: 440px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: flex-start;
+padding: 56px 48px;
+}
+
+.quote-left-panel img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: grayscale(100%) contrast(1.04);
+z-index: 0;
+}
+
+.quote-left-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(155deg, rgba(19, 29, 36, 0.72), rgba(15, 30, 54, 0.68));
+z-index: 1;
+}
+
+.quote-left-content {
+position: relative;
+z-index: 2;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.quote-left-kicker {
+font-size: 11px;
+letter-spacing: 0.26em;
+text-transform: uppercase;
+color: rgba(245, 243, 238, 0.72);
+}
+
+.quote-left-title {
+font-family: 'Cormorant Garamond', serif;
+font-size: 34px;
+font-weight: 400;
+line-height: 1.2;
+max-width: 380px;
+}
+
+.quote-right-panel {
+background: var(--slate);
+color: var(--ivory);
+padding: 52px 44px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 24px;
+text-align: center;
+}
+
+.quote-inset-img {
+width: 240px;
+height: 280px;
+object-fit: cover;
+filter: grayscale(100%);
+}
+
+.quote-text {
+font-family: 'Cormorant Garamond', serif;
+font-style: italic;
+font-size: 21px;
+line-height: 1.5;
+max-width: 340px;
+}
+
+/* 4. LAYANAN KAMI */
+.services-section {
+background: var(--ivory);
+padding: 84px 32px;
+text-align: center;
+}
+
+.section-title-serif {
+font-family: 'Cormorant Garamond', serif;
+font-weight: 400;
+font-size: 30px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+display: inline-block;
+padding-bottom: 12px;
+border-bottom: 1px dashed var(--line);
+margin-bottom: 48px;
+}
+
+.services-grid {
+max-width: 1020px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 36px;
+}
+
+.service-icon {
+width: 56px;
+height: 68px;
+margin: 0 auto 20px;
+stroke: var(--steel);
+fill: none;
+stroke-width: 1.25;
+}
+
+.service-desc {
+font-size: 14.5px;
+line-height: 1.8;
+color: var(--muted);
+max-width: 280px;
+margin: 0 auto;
+}
+
+/* 5. BANNER */
+.banner-section {
+width: 100%;
+height: 390px;
+overflow: hidden;
+background: var(--slate);
+}
+
+.banner-section img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: grayscale(100%);
+}
+
+/* 6. ALUR KERJA & PRODUKSI */
+.workflow-section {
+position: relative;
+background: var(--ivory);
+padding: 88px 24px;
+text-align: center;
+overflow: hidden;
+}
+
+.workflow-watermark {
+position: absolute;
+top: 54%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 400px;
+height: 400px;
+border-radius: 50%;
+border: 1.5px solid rgba(37, 55, 66, 0.08);
+display: flex;
+align-items: center;
+justify-content: center;
+pointer-events: none;
+}
+
+.workflow-watermark-inner {
+font-family: 'Cormorant Garamond', serif;
+font-size: 20px;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: rgba(37, 55, 66, 0.09);
+line-height: 1.6;
+}
+
+.workflow-content {
+position: relative;
+z-index: 1;
+max-width: 640px;
+margin: 0 auto;
+}
+
+.workflow-heading {
+font-family: 'Cormorant Garamond', serif;
+font-weight: 400;
+font-size: 30px;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+margin-bottom: 36px;
+}
+
+.step-item { margin-bottom: 28px; }
+.step-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.step-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin-bottom: 4px; }
+.step-desc { font-size: 14.5px; color: var(--muted); max-width: 540px; margin: 0 auto; }
+
+/* 7. FAQ */
+.faq-section {
+display: grid;
+grid-template-columns: 36% 64%;
+background: var(--slate);
+color: var(--ivory);
+}
+
+.faq-photo-col {
+position: relative;
+min-height: 540px;
+overflow: hidden;
+background: linear-gradient(160deg, #1d2d37, var(--navy));
+}
+
+.faq-photo-col img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: grayscale(100%) contrast(1.05);
+}
+
+.faq-photo-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(15, 30, 54, 0.82), rgba(15, 30, 54, 0.18) 55%, transparent);
+}
+
+.faq-photo-label {
+position: absolute;
+left: 24px;
+bottom: 24px;
+z-index: 2;
+font-family: 'Cormorant Garamond', serif;
+font-size: 28px;
+line-height: 1.15;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.faq-list-col {
+padding: 56px 52px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 28px;
+}
+
+.faq-item {
+border-bottom: 1px solid rgba(245, 243, 238, 0.14);
+padding-bottom: 20px;
+}
+
+.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+.faq-num { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: rgba(245, 243, 238, 0.75); margin-bottom: 4px; }
+.faq-q { font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.35; margin-bottom: 8px; }
+.faq-dash { font-size: 12px; color: rgba(245, 243, 238, 0.5); margin-bottom: 6px; }
+.faq-a { font-size: 14.5px; line-height: 1.75; color: rgba(245, 243, 238, 0.86); max-width: 620px; }
+
+/* 8. BRAND & KONTAK */
+.brand-lockup-section {
+background: var(--ivory);
+padding: 76px 24px 68px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.brand-lockup {
+display: flex;
+align-items: center;
+gap: 32px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.brand-mark-svg { width: 148px; height: 148px; }
+.brand-divider { width: 1.5px; height: 145px; background: var(--navy); }
+.brand-wordmark { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 62px; line-height: 0.96; color: var(--navy); }
+.brand-submark { margin-top: 8px; font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--navy); }
+
+.contact-bar {
+background: var(--slate);
+color: var(--ivory);
+padding: 36px 48px;
+display: grid;
+grid-template-columns: 150px 1fr 1fr auto;
+align-items: center;
+gap: 28px;
+}
+
+.get-in-touch { font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.25; letter-spacing: 0.1em; text-transform: uppercase; }
+.person-block { font-size: 13px; line-height: 1.65; color: rgba(245, 243, 238, 0.88); }
+.person-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ivory); }
+.person-role { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245, 243, 238, 0.68); margin-bottom: 6px; }
+.person-link { display: block; font-size: 12.5px; color: rgba(245, 243, 238, 0.9); }
+.person-link:hover { color: #FFFFFF; text-decoration: underline; }
+.btn-booking { display: inline-block; background: var(--ivory); color: var(--navy); font-size: 11.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; padding: 15px 34px; border: 1px solid var(--ivory); white-space: nowrap; }
+.btn-booking:hover { background: var(--navy); color: var(--ivory); }
+.footer-bar { background: var(--slate); border-top: 1px solid rgba(245, 243, 238, 0.12); padding: 14px 48px; font-size: 12px; color: rgba(245, 243, 238, 0.72); }
+
+@media (max-width: 900px) {
+.hero, .contact-bar, .footer-bar { padding-left: 24px; padding-right: 24px; }
+.quote-band, .faq-section, .services-grid, .contact-bar { grid-template-columns: 1fr; }
+.quote-left-panel { border-right: none; border-bottom: 1px solid rgba(245, 243, 238, 0.08); min-height: 280px; }
+.faq-photo-col { min-height: 280px; }
+.faq-list-col { padding: 40px 24px; }
+.brand-divider { display: none; }
+.brand-wordmark { font-size: 46px; }
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<img src="WhatsApp Image 2026-12-11 at 22.39.18.jpeg" alt="Tim Lentera Project berdiskusi" class="hero-bg" />
+<div class="hero-overlay"></div>
+<nav class="nav-links" aria-label="Navigasi Utama">
+<a href="#top" class="nav-item">LENTERA PROJECT</a>
+<a href="#tentang" class="nav-item">TENTANG</a>
+<a href="#layanan" class="nav-item">LAYANAN</a>
+<a href="#alur-kerja" class="nav-item">ALUR KERJA</a>
+<a href="#faq" class="nav-item">FAQ</a>
+<a href="#kontak" class="nav-item">KONTAK</a>
+<a href="https://wa.me/6288901480228?text=Halo%20Ghenia%20(Lentera%20Project)%2C%20saya%20ingin%20konsultasi%20acara." target="_blank" rel="noopener noreferrer" class="nav-item nav-item-box">KONSULTASI</a>
+</nav>
+<div class="hero-center">
+<h1 class="hero-title">LENTERA PROJECT</h1>
+<p class="hero-subtitle">EVENT ORGANIZER &amp; CREATIVE PRODUCTION</p>
+</div>
+<div class="hero-bottom">
+<span>Yogyakarta</span>
+<a href="https://instagram.com/lentera_project__" target="_blank" rel="noopener noreferrer">@lentera_project__</a>
+</div>
+</header>
+
+<section class="about-section" id="tentang">
+<div class="about-top">
+<h2 class="about-heading">TENTANG<br />LENTERA</h2>
+<img src="Gemini_Generated_Image_5yxnoj5yxnoj5yxn.jpeg" alt="Tim Lentera Project" class="about-photo" />
+</div>
+<div class="about-copy">
+<p>Terinspirasi dari filosofi cahaya lentera yang menuntun langkah dengan hangat, Lentera Project hadir sebagai mitra penyelenggaraan acara berbasis di Yogyakarta yang memadukan ketelitian manajemen dengan estetika visual yang terkurasi.</p>
+<p>Kami membangun sistem kerja yang transparan dan terstruktur untuk merancang konsep, tata ruang, serta alur waktu dari awal—siap mendampingi agenda korporasi maupun perayaan personal Anda agar terwujud dengan rapi dan bermakna.</p>
+</div>
+</section>
+
+<section class="quote-band" aria-label="Kutipan Lentera Project">
+<div class="quote-left-panel">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Suasana ruang produksi acara" />
+<div class="quote-left-overlay"></div>
+<div class="quote-left-content">
+<div class="quote-left-kicker">YOGYAKARTA</div>
+<div class="quote-left-title">Ketelitian alur kerja &amp; estetik visual yang terarah.</div>
+</div>
+</div>
+<div class="quote-right-panel">
+<img src="WhatsApp Image 2026-12-13 at 02.48.45.jpeg" alt="Detail perayaan" class="quote-inset-img" />
+<p class="quote-text">"Di setiap detail ruang dan cahaya, tersimpan cerita yang layak dirayakan dengan sepenuh hati."</p>
+</div>
+</section>
+
+<section class="services-section" id="layanan">
+<h2 class="section-title-serif">LAYANAN KAMI</h2>
+<div class="services-grid">
+<div>
+<svg class="service-icon" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 68V24"/><path d="M18 68H46"/><path d="M32 48C22 48 16 42 16 33C25 33 32 39 32 48Z"/><path d="M32 38C42 38 48 32 48 23C39 23 32 29 32 38Z"/><path d="M32 24C26 24 23 19 23 14C28 14 32 18 32 24Z"/></svg>
+<p class="service-desc">Mengelola berbagai acara seperti konferensi, seminar nasional, gala dinner, peluncuran produk, hingga malam penghargaan dengan persiapan dan pelaksanaan yang profesional.</p>
+</div>
+<div>
+<svg class="service-icon" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 68V30"/><path d="M22 68H42"/><circle cx="32" cy="18" r="7"/><circle cx="32" cy="18" r="2.2"/><path d="M32 46C23 46 18 41 18 34C25 34 32 39 32 46Z"/><path d="M32 54C41 54 46 49 46 42C39 42 32 47 32 54Z"/></svg>
+<p class="service-desc">Pernikahan, pertunangan, dan perayaan keluarga yang disiapkan dengan penuh perhatian dari tahap perencanaan hingga hari pelaksanaan.</p>
+</div>
+<div>
+<svg class="service-icon" viewBox="0 0 64 78" aria-hidden="true"><path d="M24 24H40L43 66H21L24 24Z"/><path d="M27 24V19C27 16.5 29 15 32 15C35 15 37 16.5 37 19V24"/><line x1="32" y1="9" x2="32" y2="14"/><circle cx="32" cy="45" r="5"/><line x1="32" y1="36" x2="32" y2="54"/></svg>
+<p class="service-desc">Perancangan konsep panggung, pencahayaan, tata suara, dekorasi, dan dokumentasi foto maupun video.</p>
+</div>
+</div>
+</section>
+
+<section class="banner-section" aria-label="Suasana Bunga">
+<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="Detail bunga estetika Lentera Project" />
+</section>
+
+<section class="workflow-section" id="alur-kerja">
+<div class="workflow-watermark" aria-hidden="true">
+<div class="workflow-watermark-inner">LENTERA<br />PROJECT<br />YOGYAKARTA</div>
+</div>
+<div class="workflow-content">
+<h2 class="workflow-heading">ALUR KERJA &amp; PRODUKSI</h2>
+<div class="step-item"><div class="step-label">Tahap 01</div><div class="step-name">Konsultasi Konsep</div><p class="step-desc">Pemetaan kebutuhan acara, penyusunan moodboard kreatif, dan arah konsep dasar.</p></div>
+<div class="step-item"><div class="step-label">Tahap 02</div><div class="step-name">Perencanaan &amp; Anggaran</div><p class="step-desc">Penyusunan rincian RAB transparan, jadwal persiapan, serta skema teknis acara.</p></div>
+<div class="step-item"><div class="step-label">Tahap 03</div><div class="step-name">Koordinasi Vendor &amp; Teknis</div><p class="step-desc">Penyelarasan mitra lokasi, tata suara, dekorasi, dan gladi resik sebelum hari pelaksanaan.</p></div>
+<div class="step-item"><div class="step-label">Tahap 04</div><div class="step-name">Eksekusi &amp; Evaluasi</div><p class="step-desc">Pengawalan lapangan secara penuh agar seluruh susunan acara berjalan tepat waktu dan tertib.</p></div>
+</div>
+</section>
+
+<section class="faq-section" id="faq">
+<div class="faq-photo-col">
+<img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Suasana tata ruang acara Lentera Project" />
+<div class="faq-photo-overlay"></div>
+<div class="faq-photo-label">FREQUENTLY<br />ASKED<br />QUESTIONS</div>
+</div>
+<div class="faq-list-col">
+<div class="faq-item"><div class="faq-num">01</div><h3 class="faq-q">Apakah konsep dan paket layanan dapat disesuaikan dengan anggaran kami?</h3><div class="faq-dash">-</div><p class="faq-a">Sangat bisa. Seluruh layanan kami dirancang secara modular dan dapat disesuaikan sepenuhnya. Pada sesi diskusi awal, kami akan membantu memetakan prioritas kebutuhan agar rincian anggaran selaras dengan pagu dana yang Anda siapkan.</p></div>
+<div class="faq-item"><div class="faq-num">02</div><h3 class="faq-q">Bagaimana alur konsultasi awal jika kami belum memiliki konsep matang?</h3><div class="faq-dash">-</div><p class="faq-a">Anda cukup membagikan gambaran umum acara, perkiraan jumlah tamu, dan tanggal rencana melalui tombol booking atau WhatsApp. Tim kami akan memandu sesi diskusi awal secara terbuka untuk menyusun draf konsep dan estimasi biayanya.</p></div>
+<div class="faq-item"><div class="faq-num">03</div><h3 class="faq-q">Area kota mana saja yang dapat dijangkau oleh tim Lentera Project?</h3><div class="faq-dash">-</div><p class="faq-a">Kami berbasis di Yogyakarta dan siap melayani penyelenggaraan acara di area Yogyakarta serta terbuka untuk penugasan ke kota lain sesuai kebutuhan dan kesepakatan teknis acara Anda.</p></div>
+</div>
+</section>
+
+<section class="brand-lockup-section" aria-label="Identitas Lentera Project">
+<div class="brand-lockup">
+<svg class="brand-mark-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+<path d="M126 42C112 24 88 16 64 22C34 29 16 59 23 89C30 119 60 137 90 130C110 125 125 111 131 92" stroke="#0F1E36" stroke-width="3.2" stroke-linecap="round" />
+<path d="M84 36C87 58 98 70 120 74C98 78 87 90 84 112C81 90 70 78 48 74C70 70 81 58 84 36Z" fill="#0F1E36" />
+</svg>
+<div class="brand-divider"></div>
+<div>
+<div class="brand-wordmark">Lentera<br />Project</div>
+<div class="brand-submark">EVENT ORGANIZER</div>
+</div>
+</div>
+</section>
+
+<footer id="kontak">
+<div class="contact-bar">
+<div class="get-in-touch">GET IN<br />TOUCH</div>
+<div class="person-block">
+<div class="person-name">Naylatul Fitri</div>
+<div class="person-role">DIVISI KREATIF</div>
+<a href="https://wa.me/6285801033268?text=Halo%20Naylatul%20(Divisi%20Kreatif%20Lentera%20Project)%2C%20saya%20ingin%20bertanya%20terkait%20konsep%20acara." target="_blank" rel="noopener noreferrer" class="person-link">085801033268</a>
+<a href="https://instagram.com/lentera_project__" target="_blank" rel="noopener noreferrer" class="person-link">@lentera_project__</a>
+<a href="mailto:lenteraproject73@gmail.com" class="person-link">lenteraproject73@gmail.com</a>
+</div>
+<div class="person-block">
+<div class="person-name">Ghenia Shafa</div>
+<div class="person-role">KOORDINATOR MANAJEMEN</div>
+<a href="https://wa.me/6288901480228?text=Halo%20Ghenia%20(Koordinator%20Manajemen%20Lentera%20Project)%2C%20saya%20ingin%20melakukan%20booking%20dan%20konsultasi%20jadwal." target="_blank" rel="noopener noreferrer" class="person-link">088901480228</a>
+<a href="https://instagram.com/lentera_project__" target="_blank" rel="noopener noreferrer" class="person-link">@lentera_project__</a>
+<a href="mailto:lenteraproject73@gmail.com" class="person-link">lenteraproject73@gmail.com</a>
+</div>
+<div>
+<a href="https://wa.me/6288901480228?text=Halo%20Ghenia%20(Koordinator%20Manajemen%20Lentera%20Project)%2C%20saya%20ingin%20booking%20jadwal%20acara." target="_blank" rel="noopener noreferrer" class="btn-booking">BOOKING</a>
+</div>
+</div>
+<div class="footer-bar">&copy; 2026 Lentera Project. All Rights Reserved.</div>
+</footer>
+</body>
+</html>
